@@ -1,0 +1,25 @@
+[
+  {
+    "company": "DezyKode IT Solution Pvt. Ltd.",
+    "role": "Full Stack Developer",
+    "location": "Pune, India",
+    "period": "Sept 2025 — Present",
+    "commits": [
+      "Built and maintain a MERN-stack app for pest control operations — tasks, services, and field workflows in one place.",
+      "Wired REST APIs in Node.js and Express.js so the React frontend and backend stay in sync as features ship.",
+      "Designed a unified login system across multiple user roles, cutting auth complexity and closing security gaps.",
+      "Paired with the team on debugging, performance, and keeping the codebase maintainable as it grows."
+    ]
+  },
+  {
+    "company": "Maxgen Technologies Private Limited",
+    "role": "Front-end Web Developer",
+    "location": "Pune, India",
+    "period": "Jan 2023 — Jun 2023",
+    "commits": [
+      "Took a personal health-care web app from concept to a working prototype.",
+      "Integrated REST APIs to fetch and update health data reliably between frontend and backend.",
+      "Worked with the dev team to refine features and smooth out usability rough edges."
+    ]
+  }
+]

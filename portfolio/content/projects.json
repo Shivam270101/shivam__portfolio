@@ -1,0 +1,123 @@
+[
+  {
+    "id": "MOD-01",
+    "name": "FinTrack AI",
+    "tagline": "AI-powered personal finance & expense assistant",
+    "category": "Java / Spring",
+    "badge": "AI + Spring Boot",
+    "period": "Jul 2026 — Sep 2026",
+    "featured": true,
+    "repoName": "Expense_Tracker",
+    "repoUrl": "https://github.com/Shivam270101/Expense_Tracker",
+    "stack": [
+      "Java 17",
+      "Spring Boot",
+      "Spring Security",
+      "Spring AI",
+      "Ollama (Llama 3)",
+      "MySQL",
+      "React.js",
+      "JWT"
+    ],
+    "points": [
+      "Full-stack finance manager with JWT auth, BCrypt encryption, role-based access, and expense, category, and monthly budget modules.",
+      "Integrated FinMate AI assistant via Spring AI + Ollama (Llama 3) for conversational budgeting advice and personal finance queries.",
+      "Layered architecture (Controller, Service, Repository) using Spring Data JPA, Hibernate, DTOs, and centralized exception handling.",
+      "Responsive React dashboard with protected routes, budget utilization tracking, and category-wise expense reports."
+    ]
+  },
+  {
+    "id": "MOD-02",
+    "name": "Hotel Room Booking System",
+    "tagline": "Full-stack hotel reservation & staff operations platform",
+    "category": ".NET / C#",
+    "badge": "ASP.NET Core 8",
+    "period": "Nov 2026",
+    "repoName": "Hotel_Room_Booking_System",
+    "repoUrl": "https://github.com/Shivam270101/Hotel_Room_Booking_System",
+    "stack": [
+      "C# 12",
+      "ASP.NET Core 8 MVC",
+      "EF Core 8",
+      "SQL Server",
+      "ASP.NET Identity",
+      "Bootstrap 5"
+    ],
+    "points": [
+      "Date-range overlap validation prevents double bookings while supporting frictionless guest reservations with unique reference codes (HB-YYYYMMDD-XXXXXX).",
+      "Enforced 5-state booking lifecycle (Pending → Confirmed → Checked In → Checked Out / Cancelled) alongside Admin & Guest roles.",
+      "Admin operations dashboard tracking occupancy rate, revenue, today's check-ins/check-outs, and full room/booking CRUD."
+    ]
+  },
+  {
+    "id": "MOD-03",
+    "name": "Multi-Store Order Management",
+    "tagline": "Real-time multi-store order tracking & sales analytics",
+    "category": "MERN / Next.js",
+    "badge": "Next.js + Socket.IO",
+    "period": "Oct 2026 — Nov 2026",
+    "repoName": "Multi_Store_Order_Management_System",
+    "repoUrl": "https://github.com/Shivam270101/Multi_Store_Order_Management_System",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Express.js",
+      "Socket.IO",
+      "MySQL"
+    ],
+    "points": [
+      "Real-time order status updates (PLACED → PREPARING → COMPLETED) via Socket.IO store room subscriptions with connection-state recovery.",
+      "Server-side INR total calculation from live MySQL dish prices, multi-store filtering, pagination, and 30-day automatic order archival.",
+      "Analytics dashboard surfacing 14-day demand trends, average order value, peak-order days, and top-selling items."
+    ]
+  },
+  {
+    "id": "MOD-04",
+    "name": "RateHub — Store Rating Platform",
+    "tagline": "Multi-role store discovery and rating application",
+    "category": "MERN / Next.js",
+    "badge": "PERN Stack",
+    "period": "Apr 2026 — Oct 2026",
+    "repoName": "store-rating-app",
+    "repoUrl": "https://github.com/Shivam270101/store-rating-app",
+    "stack": [
+      "React",
+      "Vite",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "JWT",
+      "Helmet"
+    ],
+    "points": [
+      "Three-role RBAC (Admin, Store Owner, Normal User) with bcryptjs password hashing, Helmet security headers, and dual client/server validation.",
+      "Single-endpoint upsert ratings (1–5) backed by PostgreSQL ON CONFLICT DO UPDATE constraints.",
+      "Sortable, multi-field filterable Admin tables and dedicated Store Owner analytics dashboard."
+    ]
+  },
+  {
+    "id": "MOD-05",
+    "name": "StayEasy",
+    "tagline": "Hostel & PG discovery, booking & management system",
+    "category": "Java / Spring",
+    "badge": "Spring Boot + Maps",
+    "period": "Jan 2026 — Jun 2026",
+    "repoName": "StayEasy_Hostel_Booking_System",
+    "repoUrl": "https://github.com/Shivam270101/StayEasy_Hostel_Booking_System",
+    "stack": [
+      "Java 17",
+      "Spring Boot",
+      "Spring Security",
+      "Hibernate Spatial",
+      "MySQL",
+      "React",
+      "Google Maps API"
+    ],
+    "points": [
+      "Role-based portal for Students/Tenants and Hostel Owners with JWT stateless auth and Gmail SMTP OTP verification.",
+      "Geolocation-powered nearby hostel search using Hibernate Spatial and Google Maps Distance Matrix API.",
+      "Room inventory, sharing-type management, booking confirmations, and occupancy tracking."
+    ]
+  }
+]

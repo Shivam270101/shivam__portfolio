@@ -1,0 +1,21 @@
+{
+  "education": [
+    {
+      "school": "Center for Advanced Computing (CDAC)",
+      "degree": "PG-DAC, Advanced Computing",
+      "location": "Pune, India",
+      "period": "Aug 2024 — Feb 2025"
+    },
+    {
+      "school": "G H Raisoni College of Engineering and Management",
+      "degree": "B.Tech, Electronics & Telecommunication",
+      "location": "Pune, India",
+      "period": "Aug 2019 — Jul 2023"
+    }
+  ],
+  "achievements": [
+    "Finalist, Web Development Competition at College Workshop",
+    "Certificate of Participation, TCS-iON Digital Career Workshop",
+    "Solved 50+ Data Structures & Algorithms and SQL problems on LeetCode"
+  ]
+}
