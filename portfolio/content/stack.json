@@ -1,0 +1,67 @@
+[
+  {
+    "layer": "Frontend",
+    "note": "what people click on",
+    "tone": "accent",
+    "items": [
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "Tailwind CSS",
+      "Bootstrap 5",
+      "Vite",
+      "HTML5 / CSS3"
+    ]
+  },
+  {
+    "layer": "API & Real-Time",
+    "note": "the contract between layers",
+    "tone": "wire",
+    "items": [
+      "REST APIs",
+      "JWT Authentication",
+      "Spring Security",
+      "Socket.IO",
+      "ASP.NET Identity"
+    ]
+  },
+  {
+    "layer": "Backend Services",
+    "note": "where the rules live",
+    "tone": "spark",
+    "items": [
+      "Java 17",
+      "Spring Boot",
+      "Spring AI",
+      "JPA / Hibernate",
+      "Node.js",
+      "Express.js",
+      "C# 12",
+      "ASP.NET Core 8 MVC"
+    ]
+  },
+  {
+    "layer": "Database",
+    "note": "where the truth lives",
+    "tone": "mint",
+    "items": ["MySQL", "PostgreSQL", "MongoDB", "SQL Server", "Oracle"]
+  },
+  {
+    "layer": "Gen AI & Tooling",
+    "note": "models, assistants & shipping tools",
+    "tone": "accent",
+    "items": [
+      "Spring AI",
+      "Ollama (Llama 3)",
+      "Google Gemini",
+      "Claude",
+      "GitHub Copilot",
+      "Git / GitHub",
+      "Maven",
+      "npm",
+      "Docker",
+      "Postman"
+    ]
+  }
+]

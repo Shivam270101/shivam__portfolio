@@ -1,0 +1,66 @@
+{
+  "applications": [
+    {
+      "title": "FinMate AI — Personal Finance Assistant",
+      "badge": "Spring AI + Ollama",
+      "repoUrl": "https://github.com/Shivam270101/Expense_Tracker",
+      "description": "Conversational finance assistant integrated inside FinTrack AI over REST (/api/ai/chat) using Spring AI and local Llama 3 inference via Ollama.",
+      "highlights": [
+        "Answers personal finance questions (SIP, mutual funds, emergency funds, tax savings) in a React chat UI.",
+        "Generates monthly budgeting plans and expense-reduction tips alongside live category tracking.",
+        "Runs privacy-first local LLM inference without external API lock-in."
+      ]
+    },
+    {
+      "title": "AI-Assisted Full-Stack Engineering",
+      "badge": "SDLC Workflow",
+      "repoUrl": "https://github.com/Shivam270101/Hotel_Room_Booking_System",
+      "description": "Practical use of frontier AI assistants across system architecture, schema modeling, validation, and rapid full-stack delivery.",
+      "highlights": [
+        "Pair-engineered ASP.NET Core 8 MVC, Next.js + Socket.IO, and Spring Boot workflows with documented AI usage.",
+        "Accelerated edge-case testing, API documentation, and relational database design.",
+        "Human-reviewed business rules, security boundaries, and clean layered code structure."
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "Spring AI",
+      "role": "Java LLM orchestration & chat endpoints"
+    },
+    {
+      "name": "Ollama (Llama 3)",
+      "role": "Local open-weight LLM runtime & inference"
+    },
+    {
+      "name": "Google Gemini",
+      "role": "Reasoning, architecture & multimodal prototyping"
+    },
+    {
+      "name": "Claude",
+      "role": "Deep code review, refactoring & system design"
+    },
+    {
+      "name": "GitHub Copilot",
+      "role": "In-editor completion & unit-test scaffolding"
+    }
+  ],
+  "concepts": [
+    {
+      "name": "RAG (Retrieval-Augmented Generation)",
+      "detail": "Grounding LLM responses with domain-specific application data."
+    },
+    {
+      "name": "Prompt Engineering",
+      "detail": "Structuring system instructions and constraints for reliable outputs."
+    },
+    {
+      "name": "Local LLM Serving",
+      "detail": "Running Llama 3 models locally via Ollama integrated with Spring Boot."
+    },
+    {
+      "name": "Conversational REST APIs",
+      "detail": "Exposing stateless AI chat endpoints secured behind JWT auth."
+    }
+  ]
+}

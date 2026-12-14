@@ -1,0 +1,28 @@
+{
+  "name": "Shivam Ambekar",
+  "role": "Full Stack Developer",
+  "headlineRole": "Java / Spring Boot · MERN & Next.js · Gen AI",
+  "location": "Pune, India",
+  "availability": "Open to Full Stack Roles",
+  "email": "shivamambekar2701@gmail.com",
+  "phone": "+91 9307494735",
+  "linkedin": "linkedin.com/in/shivamambekar27",
+  "linkedinUrl": "https://linkedin.com/in/shivamambekar27",
+  "github": "github.com/Shivam270101",
+  "githubUsername": "Shivam270101",
+  "githubUrl": "https://github.com/Shivam270101",
+  "summary": "I build full-stack web and enterprise applications across Java (Spring Boot, Spring AI, Hibernate), JavaScript/TypeScript (React, Next.js, Node.js, Express, Socket.IO), and C# (.NET 8) — integrating Generative AI workflows, REST APIs, real-time sockets, and role-based security.",
+  "navLinks": [
+    { "href": "#stack", "label": "stack" },
+    { "href": "#experience", "label": "experience" },
+    { "href": "#projects", "label": "projects" },
+    { "href": "#genai", "label": "gen ai" },
+    { "href": "#education", "label": "education" },
+    { "href": "#contact", "label": "contact" }
+  ],
+  "heroMetrics": [
+    { "value": "5", "label": "featured repos", "tone": "accent" },
+    { "value": "3", "label": "backend stacks", "tone": "wire" },
+    { "value": "50+", "label": "DSA & SQL", "tone": "spark" }
+  ]
+}
