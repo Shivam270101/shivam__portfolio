@@ -39,9 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-<<<<<<< HEAD
 
 # runtime visitor store
 /.data/
-=======
->>>>>>> 835dd69bfb81fca445796cafc467d43b73e78b57
