@@ -1,5 +1,6 @@
 import Reveal from "@/components/ui/Reveal";
 import Section from "@/components/ui/Section";
+import VisitorCounter from "@/components/ui/VisitorCounter";
 import { profile } from "@/lib/content";
 
 export default function Contact() {
@@ -57,12 +58,15 @@ export default function Contact() {
           {"// "}
           {profile.name} · built with Next.js
         </span>
-        <a
-          href="/llms.txt"
-          className="underline decoration-line underline-offset-4 transition-colors hover:text-accent"
-        >
-          /llms.txt
-        </a>
+        <div className="flex flex-wrap items-center gap-4">
+          <a
+            href="/llms.txt"
+            className="underline decoration-line underline-offset-4 transition-colors hover:text-accent"
+          >
+            /llms.txt
+          </a>
+          <VisitorCounter />
+        </div>
       </div>
     </Section>
   );
