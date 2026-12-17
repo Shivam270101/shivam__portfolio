@@ -2,60 +2,61 @@
 
 import { useEffect, useState } from "react";
 
-const COUNTED_STORAGE_KEY = "portfolio-visitor-counted";
+type CounterState =
+  | { status: "loading" }
+  | { status: "ready"; count: number }
+  | { status: "error" };
 
-let inFlightRequest: Promise<number | null> | null = null;
+let inFlightVisitRequest: Promise<number | null> | null = null;
 
-async function fetchOrRegisterVisit(): Promise<number | null> {
-  let alreadyCounted = false;
+async function recordAndFetchVisits(): Promise<number | null> {
   try {
-    alreadyCounted = localStorage.getItem(COUNTED_STORAGE_KEY) === "1";
-  } catch {
-    alreadyCounted = false;
-  }
-
-  try {
-    const res = await fetch("/api/visits", {
-      method: alreadyCounted ? "GET" : "POST",
+    const response = await fetch("/api/visits", {
+      method: "POST",
       cache: "no-store",
+      credentials: "same-origin",
     });
 
-    if (!res.ok) return null;
-    const data = (await res.json()) as { count?: unknown };
+    if (!response.ok) return null;
 
-    if (typeof data.count !== "number") return null;
-
-    if (!alreadyCounted) {
-      try {
-        localStorage.setItem(COUNTED_STORAGE_KEY, "1");
-      } catch {
-        // Ignore storage quota errors; server cookie still prevents recounting.
-      }
+    const data = (await response.json()) as { count?: unknown };
+    if (
+      typeof data.count !== "number" ||
+      !Number.isFinite(data.count) ||
+      data.count < 0
+    ) {
+      return null;
     }
 
-    return data.count;
+    return Math.floor(data.count);
   } catch {
     return null;
   }
 }
 
-/** Displays total unique visitors and avoids recounting on page refresh. */
+/**
+ * Displays the backend-verified portfolio visit total in the footer.
+ * Relies on the server + HTTP-only cookie + DB window rather than localStorage.
+ */
 export default function VisitorCounter() {
-  const [count, setCount] = useState<number | null>(null);
+  const [state, setState] = useState<CounterState>({ status: "loading" });
 
   useEffect(() => {
     let active = true;
 
-    if (!inFlightRequest) {
-      inFlightRequest = fetchOrRegisterVisit().finally(() => {
-        inFlightRequest = null;
+    if (!inFlightVisitRequest) {
+      inFlightVisitRequest = recordAndFetchVisits().finally(() => {
+        inFlightVisitRequest = null;
       });
     }
 
-    void inFlightRequest.then((nextCount) => {
-      if (active && nextCount !== null) {
-        setCount(nextCount);
+    void inFlightVisitRequest.then((count) => {
+      if (!active) return;
+      if (count === null) {
+        setState({ status: "error" });
+        return;
       }
+      setState({ status: "ready", count });
     });
 
     return () => {
@@ -64,15 +65,36 @@ export default function VisitorCounter() {
   }, []);
 
   return (
-    <span
-      className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-panel/85 px-3 py-1 font-mono text-[11px] text-muted shadow-2xs"
-      title="Unique portfolio visitors"
+    <div
+      aria-live="polite"
+      title={
+        state.status === "error"
+          ? "Visitor count is temporarily unavailable"
+          : "Total unique portfolio visits (24h deduplication window)"
+      }
+      className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-panel/90 px-3.5 py-1.5 font-mono text-[12px] text-muted shadow-2xs transition-colors"
     >
-      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-mint" />
-      <span>visitors</span>
-      <span className="font-semibold tabular-nums text-ink">
-        {count !== null ? count.toLocaleString() : "—"}
+      <span aria-hidden="true" className="text-[13px] leading-none">
+        👁
       </span>
-    </span>
+      <span className="text-muted">Total Portfolio Visits:</span>
+
+      {state.status === "loading" && (
+        <span
+          aria-label="Loading visitor count"
+          className="inline-block h-3.5 w-12 animate-pulse rounded bg-line-strong"
+        />
+      )}
+
+      {state.status === "ready" && (
+        <span className="font-semibold tabular-nums text-ink transition-opacity duration-300">
+          {state.count.toLocaleString()}
+        </span>
+      )}
+
+      {state.status === "error" && (
+        <span className="font-medium text-muted-dim">Unavailable</span>
+      )}
+    </div>
   );
 }
