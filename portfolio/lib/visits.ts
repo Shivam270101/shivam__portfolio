@@ -37,10 +37,13 @@ export function getDedupWindowHours(): number {
 }
 
 function getSupabaseConfig() {
-  const url = process.env.SUPABASE_URL?.trim();
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
-  if (!url || !serviceRoleKey) return null;
-  return { url: url.replace(/\/+$/, ""), serviceRoleKey };
+  const rawUrl = process.env.SUPABASE_URL?.trim();
+  const serviceRoleKey = (
+    process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SECRET_KEY
+  )?.trim();
+  if (!rawUrl || !serviceRoleKey) return null;
+  const url = rawUrl.replace(/\/+$/, "").replace(/\/rest\/v1$/i, "");
+  return { url, serviceRoleKey };
 }
 
 function getKvConfig() {
@@ -63,6 +66,7 @@ function getSigningSecret(): string {
   const configured =
     process.env.VISITOR_HASH_SECRET ??
     process.env.SUPABASE_SERVICE_ROLE_KEY ??
+    process.env.SUPABASE_SECRET_KEY ??
     process.env.KV_REST_API_TOKEN ??
     process.env.UPSTASH_REDIS_REST_TOKEN;
   if (configured && configured.trim().length > 0) {
@@ -123,15 +127,20 @@ async function callSupabaseRpc<T>(
   payload: Record<string, unknown>,
   config: { url: string; serviceRoleKey: string },
 ): Promise<T> {
+  const headers: Record<string, string> = {
+    apikey: config.serviceRoleKey,
+    "Content-Type": "application/json",
+  };
+  // Legacy JWT service_role keys use Bearer auth; newer sb_secret_* keys must only use `apikey`.
+  if (config.serviceRoleKey.startsWith("eyJ")) {
+    headers.Authorization = `Bearer ${config.serviceRoleKey}`;
+  }
+
   let response: Response;
   try {
     response = await fetch(`${config.url}/rest/v1/rpc/${fnName}`, {
       method: "POST",
-      headers: {
-        apikey: config.serviceRoleKey,
-        Authorization: `Bearer ${config.serviceRoleKey}`,
-        "Content-Type": "application/json",
-      },
+      headers,
       body: JSON.stringify(payload),
       cache: "no-store",
       signal: AbortSignal.timeout(5000),
