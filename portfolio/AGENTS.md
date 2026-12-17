@@ -24,13 +24,10 @@ This portfolio is intentionally structured for fast, low-context, safe editing w
   - `content/education.json` — Education & achievements
 - `lib/content.ts` — Typed content loader, category selector (`getProjectCategories`), and Markdown serializer (`formatPortfolioAsMarkdown` used by `/llms.txt`).
 - `lib/theme.ts` — Day/Night theme helpers and `THEME_INIT_SCRIPT`.
-- `lib/visits.ts` — Server-side visitor counter store (Supabase RPC in production + HMAC-signed visitor IDs + local dev file store fallback).
-- `components/ui/` — Reusable primitives (`Section`, `SectionHeading`, `SurfaceCard`, `Tag`, `Reveal`, `VisitorCounter`).
+- `components/ui/` — Reusable primitives (`Section`, `SectionHeading`, `SurfaceCard`, `Tag`, `Reveal`).
 - `components/layout/` — App chrome (`Nav`).
 - `components/sections/` — Feature sections (`Hero`, `StackDiagram`, `Experience`, `Projects`, `GenAI`, `Education`, `Contact`).
-- `app/api/visits/route.ts` — `GET` / `POST` endpoint for atomic visitor tracking with configurable 24h deduplication.
 - `app/llms.txt/route.ts` — Static Markdown endpoint summarizing the portfolio for AI agents.
-- `supabase/schema.sql` — PostgreSQL tables, RLS lockdown, and atomic `record_portfolio_visit` RPC for Supabase.
 - `scripts/sync-github.mjs` — Compares live GitHub repositories against `content/projects.json`.
 
 ## Rules for AI Edits
